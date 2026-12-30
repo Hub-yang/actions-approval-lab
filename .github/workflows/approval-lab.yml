@@ -43,19 +43,20 @@ jobs:
       github.event_name == 'workflow_dispatch' &&
       github.repository_id == '1517467498' &&
       github.actor_id == '78254474' &&
-      github.triggering_actor == 'Hub-yang'
+      github.triggering_actor == 'Hub-yang' && github.run_attempt == '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     environment:
-      name: lab-old
+      name: lab-review
       deployment: false
     steps:
       - shell: bash
         env:
           DEADLINE: ${{ inputs.expires }}
         run: |
+          test "$GITHUB_RUN_ATTEMPT" = 1
           test "$GITHUB_REF" = refs/heads/lab-main
           [[ "$DEADLINE" =~ ^[1-9][0-9]{9}$ ]]
           now=$(date +%s)
           (( now < DEADLINE && DEADLINE <= now + 1800 ))
-          echo LAB-A
+          echo LAB-B
